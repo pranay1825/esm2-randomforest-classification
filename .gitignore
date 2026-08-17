@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Model artifacts and cached embeddings
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.npy
+*.npz
+
+# Data and results
+*.fasta
+*.fa
+*.csv
+
+.DS_Store

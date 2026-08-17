@@ -21,6 +21,30 @@ Protein family classifier for BLIP / BLIP-I beta-lactamase inhibitory proteins, 
   fragments to sanity-check whether predictions are being driven by the relevant structural
   loops.
 
+## Results
+
+Dataset: 1,749 sequences (159 positives, 1,590 negatives). Both models were evaluated with
+leave-one-out cross-validation (LOOCV) over the full set.
+
+| Model         | LOOCV AUROC | Precision | Recall | F1    |
+| ------------- | ----------- | --------- | ------ | ----- |
+| Random Forest | 1.000       | 1.000     | 0.956  | 0.977 |
+| MLP (3-layer) | 1.000       | 1.000     | 1.000  | 1.000 |
+
+The Random Forest result is stable across resampling: repeated stratified 10-fold CV
+(10 seeds) gives a mean AUROC of 1.000 ± 0.000.
+
+Score separation for the MLP is clean — positives average 0.997–1.000 and negatives
+0.000–0.144, with no positives below 0.5 and no negatives above it.
+
+**A note on these numbers.** Near-perfect scores on a task like this usually mean the two
+classes are trivially separable in ESM2 embedding space rather than that the model is
+doing something subtle. The notebook includes a near-duplicate control (sequences ≥95%
+identical to the reference are excluded from training before the model is asked to score
+those references) to guard against the most obvious form of leakage. Treat the metrics as
+evidence that the embedding separates these families well, not as a benchmark against
+harder negatives.
+
 ## Requirements
 
 ```
